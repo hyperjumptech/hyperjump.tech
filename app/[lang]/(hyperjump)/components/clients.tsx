@@ -1,4 +1,4 @@
-import Image from "next/image";
+import WebpImage from "@/app/components/webp-image";
 import { mainTrustedBy } from "@/locales/.generated/strings";
 import type { SupportedLanguage } from "@/locales/.generated/types";
 
@@ -25,7 +25,7 @@ export function Clients({ clients, lang }: ClientsProps) {
       <div className="marquee">
         <div className="marquee__track">
           {repeatedClients.map(({ imageUrl, name }, index) => (
-            <Image
+            <WebpImage
               key={`${name}-${index}`}
               src={imageUrl}
               alt={name}

@@ -30,7 +30,7 @@ export function TeamLinkedInMoreCard({ variant }: TeamLinkedInMoreCardProps) {
           <div className="flex h-full w-full items-center justify-center">
             <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#0A66C2]/10">
               <Image
-                src="/images/linkedIn.svg"
+                src="/images/linkedin.svg"
                 alt="LinkedIn"
                 width={36}
                 height={36}
@@ -52,7 +52,7 @@ export function TeamLinkedInMoreCard({ variant }: TeamLinkedInMoreCardProps) {
 
           <span className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#73767E] text-[#73767E] transition-colors hover:border-[#a1cfff] hover:bg-[#a1cfff]">
             <Image
-              src="/images/linkedIn.svg"
+              src="/images/linkedin.svg"
               alt="Hyperjump LinkedIn page"
               width={16}
               height={16}

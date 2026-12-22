@@ -2,14 +2,23 @@
 
 import { MessageCircle, X } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Component,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import markdownit from "markdown-it";
 import { v4 as uuid } from "uuid";
 import { sendGAEvent } from "@next/third-parties/google";
 
 import { Button } from "@/components/ui/button";
+import ProseHtml from "./prose-html";
 import {
   hyperbotAskHyperBot,
   hyperbotCommonFollowUp,
@@ -302,6 +311,10 @@ export default function HyperBot({ gaEvent, lang }: HyperBotProps) {
       scrollToBottom();
     });
   }, [followUpMessages]);
+
+  useEffect(() => {
+    if (!closed) loadMarkdownRenderer().catch(() => {});
+  }, [closed]);
 
   // Effect to lock body scroll on mobile when chat is open
   useEffect(() => {
@@ -640,11 +653,30 @@ export default function HyperBot({ gaEvent, lang }: HyperBotProps) {
   );
 }
 
+const loadMarkdownRenderer = () => import("./markdown-renderer");
+const MarkdownRenderer = lazy(loadMarkdownRenderer);
+
+// Shown while the renderer loads, or if its chunk fails (e.g. after a deploy).
+// The webhooks already answer with HTML.
+class RendererErrorBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 const MarkdownContent = ({ input }: { input: string }) => (
-  <div
-    className="prose prose-sm text-sm"
-    dangerouslySetInnerHTML={{
-      __html: markdownit({ html: true }).render(input)
-    }}
-  />
+  <RendererErrorBoundary fallback={<ProseHtml html={input} />}>
+    <Suspense fallback={<ProseHtml html={input} />}>
+      <MarkdownRenderer input={input} />
+    </Suspense>
+  </RendererErrorBoundary>
 );

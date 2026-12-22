@@ -4,8 +4,6 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { supportedLanguages } from "@/locales/.generated/types";
 import Console from "@/app/components/console";
-import { Toaster } from "@/components/ui/sonner";
-import { figtree, geistMono, geistSans, switzer } from "./fonts";
 
 import "./globals.css";
 import { DEFAULT_OPENGRAPH } from "@/lib/default-metadata";
@@ -35,12 +33,10 @@ export default function RootLayout({
         data-scroll="false"
         className={cn(
           "group",
-          `${geistSans.variable} ${geistMono.variable} ${switzer.variable} ${figtree.variable} antialiased`,
-          "font-switzer bg-black leading-normal tracking-normal text-white"
+          "bg-black leading-normal tracking-normal text-white antialiased"
         )}>
         {children}
         <Console />
-        <Toaster />
       </body>
     </html>
   );

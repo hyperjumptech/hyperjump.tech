@@ -9,7 +9,8 @@ const { optimize } = require("svgo");
 const {
   DEFAULT_QUALITY,
   RASTER_EXTENSIONS,
-  VARIANT_URL
+  VARIANT_URL,
+  variantPath
 } = require("../../lib/image-loader.ts");
 const { images } = require("../../next.config.mjs").default;
 
@@ -63,8 +64,7 @@ async function generateVariants() {
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: Number(quality ?? DEFAULT_QUALITY), effort: 6 })
       .toBuffer();
-    const name = `${stem}-${width}w${quality ? `-q${quality}` : ""}.webp`;
-    const target = join(OUTPUT_DIR, "_img", name);
+    const target = join(OUTPUT_DIR, variantPath(stem, width, Number(quality)));
     mkdirSync(dirname(target), { recursive: true });
     await writeFile(target, variant);
     bytes += variant.length;
@@ -172,7 +172,17 @@ async function optimizeSvg(source) {
 
   const { data } = optimize(svg, {
     multipass: true,
-    plugins: ["preset-default"]
+    plugins: [
+      {
+        name: "preset-default",
+        // the default rounding distorts the tiny scale() of embedded bitmaps
+        params: {
+          overrides: {
+            convertTransform: { transformPrecision: 7, floatPrecision: 6 }
+          }
+        }
+      }
+    ]
   });
   return Buffer.from(data);
 }

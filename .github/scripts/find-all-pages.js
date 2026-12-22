@@ -43,7 +43,8 @@ function pageFrom(htmlFile) {
 }
 
 export const LOCALES = ["en", "id"];
-export const EXCLUDED_PAGES = [...LOCALES, "404", "_not-found"];
+// "searchpoint" redirects to an external site, so keep it out of the sitemap and locale redirects
+export const EXCLUDED_PAGES = [...LOCALES, "404", "_not-found", "searchpoint"];
 
 export function pathWithoutLocaleReducer(acc, path) {
   for (const locale of LOCALES) {

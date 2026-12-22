@@ -21,8 +21,8 @@ await (async function generateSitemap() {
   }
 
   const paths = findAllPages(OUTPUT_DIR)
-    .filter((path) => !EXCLUDED_PAGES.includes(path))
     .reduce(pathWithoutLocaleReducer, [])
+    .filter((path) => !EXCLUDED_PAGES.includes(path))
     .sort();
   const sitemapUrls = paths.map((path) =>
     generateSitemapURL(path).join("\n  ")

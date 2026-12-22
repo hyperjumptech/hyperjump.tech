@@ -4,7 +4,6 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { supportedLanguages } from "@/locales/.generated/types";
 import Console from "@/app/components/console";
-import { Toaster } from "@/components/ui/sonner";
 
 import "./globals.css";
 import { DEFAULT_OPENGRAPH } from "@/lib/default-metadata";
@@ -38,7 +37,6 @@ export default function RootLayout({
         )}>
         {children}
         <Console />
-        <Toaster />
       </body>
     </html>
   );

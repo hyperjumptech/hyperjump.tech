@@ -1,4 +1,5 @@
 import ScrollObserver from "@/app/components/scroll-observer";
+import { switzer } from "@/app/fonts";
 import type { SupportedLanguage } from "@/locales/.generated/types";
 import Footer from "./components/footer";
 import HyperBot from "./components/landing-ai-agent";
@@ -18,7 +19,8 @@ export default async function MainLangLayout({
   return (
     <>
       <ScrollObserver />
-      <div className="relative min-h-screen bg-white antialiased">
+      <div
+        className={`${switzer.variable} font-switzer relative min-h-screen bg-white antialiased`}>
         <Nav lang={lang as SupportedLanguage} />
         {children}
         <HyperBot

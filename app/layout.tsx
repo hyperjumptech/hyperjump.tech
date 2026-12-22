@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { supportedLanguages } from "@/locales/.generated/types";
 import Console from "@/app/components/console";
 import { Toaster } from "@/components/ui/sonner";
-import { switzer } from "./fonts";
 
 import "./globals.css";
 import { DEFAULT_OPENGRAPH } from "@/lib/default-metadata";
@@ -35,8 +34,7 @@ export default function RootLayout({
         data-scroll="false"
         className={cn(
           "group",
-          `${switzer.variable} antialiased`,
-          "font-switzer bg-black leading-normal tracking-normal text-white"
+          "bg-black leading-normal tracking-normal text-white antialiased"
         )}>
         {children}
         <Console />

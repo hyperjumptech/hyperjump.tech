@@ -92,7 +92,8 @@ const CaseStudyCarousel = ({ caseStudies, lang }: CaseStudyCarouselProps) => {
                 alt={cs.title}
                 fill
                 className="object-cover object-center"
-                sizes={isActive ? "(max-width: 768px) 100vw, 65vw" : "80px"}
+                // every slide: object-cover fills the fixed height, so even narrow slides need a wide image
+                sizes="(max-width: 768px) 100vw, 65vw"
               />
               {!isActive && <div className="absolute inset-0 bg-black/20" />}
             </motion.div>

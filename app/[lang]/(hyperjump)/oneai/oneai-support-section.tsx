@@ -51,7 +51,8 @@ export function OneaiSupportSection({
         alt={oneaiSupportImageAlt(lang)}
         fill
         className="object-cover object-[72%_center]"
-        sizes="100vw"
+        // on phones the section is taller than wide, so object-cover needs ~3x the width
+        sizes="(max-width: 767px) 300vw, 100vw"
       />
       <div className="absolute inset-0 bg-linear-to-r from-[#020F15]/94 via-[#020F15]/78 to-[#020F15]/40 md:via-[#020F15]/72 md:to-[#020F15]/22" />
 

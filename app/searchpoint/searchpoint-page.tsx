@@ -197,6 +197,7 @@ export function SearchpointPage() {
                   alt="Diagram showing SearchPoint connected to OneDrive, SharePoint, Outlook, WhatsApp, Dropbox, Slack, GitHub, Azure DevOps, and local storage."
                   width={1408}
                   height={768}
+                  sizes="(min-width: 1080px) 1040px, 100vw"
                 />
               </figure>
               <div className="sp-sources">

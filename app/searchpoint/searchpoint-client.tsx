@@ -157,8 +157,9 @@ export function FeatureImage({
   src,
   alt,
   width,
-  height
-}: LightboxImage & { width: number; height: number }) {
+  height,
+  sizes = FEATURE_IMAGE_SIZES
+}: LightboxImage & { width: number; height: number; sizes?: string }) {
   const openLightbox = useContext(OpenLightboxContext);
 
   return (
@@ -168,7 +169,7 @@ export function FeatureImage({
       alt={alt}
       width={width}
       height={height}
-      sizes={FEATURE_IMAGE_SIZES}
+      sizes={sizes}
       onClick={() => openLightbox({ src, alt })}
     />
   );

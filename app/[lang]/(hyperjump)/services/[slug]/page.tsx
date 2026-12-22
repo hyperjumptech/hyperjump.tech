@@ -462,6 +462,7 @@ function WhyUs({ lang, service }: LangProps & ServiceProps) {
                 key={name}
                 width={140}
                 height={24}
+                sizes="160px"
               />
             ))}
           </div>

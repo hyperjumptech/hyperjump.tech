@@ -223,6 +223,7 @@ function Logo({ isOpen, isTransparent }: LogoProps) {
         alt="Hyperjump Logo"
         width={187}
         height={32}
+        sizes="187px"
       />
     );
   });

@@ -43,7 +43,8 @@ export default function DemosAndDocs({ lang }: { lang: SupportedLanguage }) {
                   src={item.image}
                   alt={item.title}
                   fill
-                  sizes="(min-width: 640px) 25vw, 100vw"
+                  // object-cover in a 160px-high box: the widest screenshot (2.6:1) needs ~420px
+                  sizes="(min-width: 1680px) 25vw, (min-width: 640px) 420px, 100vw"
                   className="object-cover"
                 />
               </div>

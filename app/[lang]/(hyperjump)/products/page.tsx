@@ -130,6 +130,7 @@ export default async function ProductsPage({ params }: ProductsProps) {
                       className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04] hover:scale-110"
                       width={660}
                       height={400}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                     />
                   </div>
                 </SectionReveal>
@@ -219,6 +220,7 @@ function CommercialCard({ product, lang }: CommercialCardProps) {
           className="h-full w-full object-contain transition-transform duration-700 group-hover/card:scale-[1.06]"
           width={400}
           height={225}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
       <div className="flex flex-1 flex-col p-7">

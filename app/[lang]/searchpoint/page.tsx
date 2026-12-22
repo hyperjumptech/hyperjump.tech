@@ -11,7 +11,7 @@ const TITLE =
 const DESCRIPTION =
   "Stop switching apps to find documents. SearchPoint searches local files, OneDrive, and SharePoint in one place. On-premise deployment; permissions respected; raw files stay in your environment.";
 
-const OG_IMAGE = `${url}/images/searchpoint/feature-1.webp`;
+const OG_IMAGE = `${url}/images/searchpoint/unified-search.webp`;
 
 export const metadata: Metadata = {
   title: TITLE,

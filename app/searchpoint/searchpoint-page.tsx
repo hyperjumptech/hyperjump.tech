@@ -12,8 +12,8 @@ type LightboxState =
 const IMAGE_BASE = "/images/searchpoint";
 
 const IMAGES = {
-  feature1: `${IMAGE_BASE}/feature-1.webp`,
-  feature2: `${IMAGE_BASE}/feature-2.webp`,
+  unifiedSearch: `${IMAGE_BASE}/unified-search.webp`,
+  citedAnswer: `${IMAGE_BASE}/cited-answer.webp`,
   related: `${IMAGE_BASE}/related.webp`,
   autoOrg: `${IMAGE_BASE}/auto-organization.webp`,
   manualOrg: `${IMAGE_BASE}/manual-organization.webp`,
@@ -22,6 +22,9 @@ const IMAGES = {
   permissions: `${IMAGE_BASE}/permissions.webp`,
   onPrem: `${IMAGE_BASE}/on-prem.webp`
 } as const;
+
+const FEATURE_IMAGE_SIZES =
+  "(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw";
 
 function getInitialTheme(): Theme {
   try {
@@ -620,14 +623,14 @@ export function SearchpointPage() {
               <figure className="sp-feature-visual">
                 <Image
                   className="sp-feature-visual-img"
-                  src={IMAGES.feature1}
+                  src={IMAGES.unifiedSearch}
                   alt="SearchPoint showing unified results across local and Microsoft 365 sources."
                   width={1368}
                   height={736}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
-                      IMAGES.feature1,
+                      IMAGES.unifiedSearch,
                       "SearchPoint showing unified results across local and Microsoft 365 sources."
                     )
                   }
@@ -655,7 +658,7 @@ export function SearchpointPage() {
                   alt="SearchPoint results with file details and a related files column for the selected item."
                   width={1408}
                   height={768}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
                       IMAGES.related,
@@ -690,7 +693,7 @@ export function SearchpointPage() {
                   alt="SearchPoint board with Running, Areas, Material, and Archive columns grouping work across sources."
                   width={1408}
                   height={768}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
                       IMAGES.autoOrg,
@@ -724,7 +727,7 @@ export function SearchpointPage() {
                   alt="SearchPoint manual organization panel with rename, notes, permissions, projects, and custom tags."
                   width={1408}
                   height={768}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
                       IMAGES.manualOrg,
@@ -752,7 +755,7 @@ export function SearchpointPage() {
                 alt="Diagram showing SearchPoint connected to OneDrive, SharePoint, Outlook, WhatsApp, Dropbox, Slack, GitHub, Azure DevOps, and local storage."
                 width={1408}
                 height={768}
-                sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                sizes={FEATURE_IMAGE_SIZES}
                 onClick={() =>
                   openLightbox(
                     IMAGES.connects,
@@ -847,7 +850,7 @@ export function SearchpointPage() {
                   alt="Diagram: tags, keywords, date, and author are extracted from a source file into an index database; full file warehouse storage is not used."
                   width={1408}
                   height={768}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
                       IMAGES.noWarehouse,
@@ -878,7 +881,7 @@ export function SearchpointPage() {
                   alt="Diagram: Microsoft 365 ACLs and filesystem permissions carry through to SearchPoint—users only see what they can open at the source."
                   width={1408}
                   height={768}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
                       IMAGES.permissions,
@@ -910,7 +913,7 @@ export function SearchpointPage() {
                   alt="Diagram: SearchPoint running on your network, on your hardware, with your retention and deployment choices."
                   width={1408}
                   height={768}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
                       IMAGES.onPrem,
@@ -984,14 +987,14 @@ export function SearchpointPage() {
               <figure className="sp-feature-visual">
                 <Image
                   className="sp-feature-visual-img"
-                  src={IMAGES.feature2}
+                  src={IMAGES.citedAnswer}
                   alt="SearchPoint answer with cited sources and proof from SharePoint documents and Outlook."
                   width={1371}
                   height={735}
-                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
+                  sizes={FEATURE_IMAGE_SIZES}
                   onClick={() =>
                     openLightbox(
-                      IMAGES.feature2,
+                      IMAGES.citedAnswer,
                       "SearchPoint answer with cited sources and proof from SharePoint documents and Outlook."
                     )
                   }

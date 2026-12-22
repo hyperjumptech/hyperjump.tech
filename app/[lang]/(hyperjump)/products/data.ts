@@ -66,7 +66,7 @@ export function getCommercialProduct(
       slug: "searchpoint",
       title: productsCommercialData10Title(lang),
       description: productsCommercialData10Text(lang),
-      image: "/images/searchpoint/feature-1.webp",
+      image: "/images/searchpoint/unified-search.webp",
       urlLearnMore: "https://searchpoint.tech"
     },
     {

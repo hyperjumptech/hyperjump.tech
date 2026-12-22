@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import WebpImage from "@/app/components/webp-image";
 import { Separator } from "@/components/ui/separator";
 import data from "@/data.json";
 import type { SupportedLanguage } from "@/locales/.generated/types";
@@ -19,7 +20,7 @@ export default function Footer({ lang }: FooterProps) {
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-3 md:gap-8">
           <div className="flex flex-col items-start gap-5">
             <Link href={`/${lang}`}>
-              <Image
+              <WebpImage
                 src="/images/hyperjump-white.png"
                 alt="Hyperjump Logo"
                 width={187}

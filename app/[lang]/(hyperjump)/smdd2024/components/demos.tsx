@@ -1,4 +1,4 @@
-import ScreenshotImage from "@/app/components/screenshot-image";
+import Image from "next/image";
 
 import { demosAndDocumentation } from "@/locales/.generated/server";
 import type { SupportedLanguage } from "@/locales/.generated/types";
@@ -39,7 +39,7 @@ export default function DemosAndDocs({ lang }: { lang: SupportedLanguage }) {
               key={i}
               className="flex flex-col space-y-4 overflow-hidden rounded-t rounded-b-none bg-white pb-6 shadow-sm">
               <div className="relative h-40 w-full">
-                <ScreenshotImage
+                <Image
                   src={item.image}
                   alt={item.title}
                   fill

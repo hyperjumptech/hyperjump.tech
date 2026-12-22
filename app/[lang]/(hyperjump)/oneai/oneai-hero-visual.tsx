@@ -1,4 +1,4 @@
-import ScreenshotImage from "@/app/components/screenshot-image";
+import Image from "next/image";
 
 import type { SupportedLanguage } from "@/locales/.generated/types";
 import {
@@ -30,7 +30,7 @@ export function OneaiHeroVisual({ lang, productName }: OneaiHeroVisualProps) {
             {adminLabel}
           </span>
         </div>
-        <ScreenshotImage
+        <Image
           src="/images/oneai/avenu-dashboard.png"
           alt={`${productName}: ${adminLabel}`}
           width={1200}
@@ -46,7 +46,7 @@ export function OneaiHeroVisual({ lang, productName }: OneaiHeroVisualProps) {
             {chatLabel}
           </span>
         </div>
-        <ScreenshotImage
+        <Image
           src="/images/oneai/startgpt-chat.png"
           alt={`${productName}: ${chatLabel}`}
           width={1200}

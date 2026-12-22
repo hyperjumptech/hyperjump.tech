@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd, FAQJsonLd } from "next-seo";
 
 import ButtonCTA from "@/app/components/cta-button";
 import { GridItemsTitle } from "@/app/components/grid-items";
-import ScreenshotImage from "@/app/components/screenshot-image";
+import WebpImage from "@/app/components/webp-image";
 import {
   Accordion,
   AccordionContent,
@@ -234,7 +234,7 @@ function WhoIsIt({ lang, service }: LangProps & ServiceProps) {
     <section className="flex bg-white px-4 py-8 md:px-20 md:py-16">
       <div className="mx-auto flex w-full max-w-5xl flex-col items-start gap-6 md:flex-row">
         <div className="relative w-full xl:w-1/2">
-          <Image
+          <WebpImage
             src="/images/services/background.webp"
             alt={servicesWhoIsItFor(lang)}
             className="h-auto w-full rounded-2xl"
@@ -244,7 +244,7 @@ function WhoIsIt({ lang, service }: LangProps & ServiceProps) {
             quality={92}
           />
           <div className="absolute top-10 left-1/2 flex w-full -translate-x-1/2 items-center justify-center px-4">
-            <ScreenshotImage
+            <Image
               className="h-auto w-2/3 xl:w-8/12"
               src={imageUrl}
               alt={`${servicesWhoIsItFor(lang)} icon`}
@@ -455,7 +455,7 @@ function WhyUs({ lang, service }: LangProps & ServiceProps) {
           </ul>
           <div className="mt-5 flex flex-row flex-wrap gap-5">
             {clients.map(({ imageUrl, name }) => (
-              <Image
+              <WebpImage
                 alt={name}
                 className="inline h-6 w-auto border-r border-gray-300 object-contain pr-2"
                 src={imageUrl}

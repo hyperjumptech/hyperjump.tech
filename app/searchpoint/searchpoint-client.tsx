@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   createContext,
   useContext,
@@ -9,8 +10,6 @@ import {
   useState,
   type ReactNode
 } from "react";
-
-import ScreenshotImage from "@/app/components/screenshot-image";
 
 type Theme = "light" | "dark";
 
@@ -163,7 +162,7 @@ export function FeatureImage({
   const openLightbox = useContext(OpenLightboxContext);
 
   return (
-    <ScreenshotImage
+    <Image
       className="sp-feature-visual-img"
       src={src}
       alt={alt}

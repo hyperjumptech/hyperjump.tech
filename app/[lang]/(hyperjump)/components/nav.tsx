@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
@@ -10,6 +9,7 @@ import {
   NavigationMenuItem,
   NavigationMenuList
 } from "@/components/ui/navigation-menu";
+import WebpImage from "@/app/components/webp-image";
 import { cn } from "@/lib/utils";
 import {
   mainNavItems0Label,
@@ -213,7 +213,7 @@ function Logo({ isOpen, isTransparent }: LogoProps) {
     const { src } = image;
 
     return (
-      <Image
+      <WebpImage
         key={src}
         className={cn(
           "h-7 w-auto transition-opacity duration-300",

@@ -3,7 +3,9 @@
 import { MessageCircle, X } from "lucide-react";
 import Image from "next/image";
 import {
+  Component,
   lazy,
+  type ReactNode,
   Suspense,
   useCallback,
   useEffect,
@@ -310,7 +312,7 @@ export default function HyperBot({ gaEvent, lang }: HyperBotProps) {
   }, [followUpMessages]);
 
   useEffect(() => {
-    if (!closed) loadMarkdownRenderer();
+    if (!closed) loadMarkdownRenderer().catch(() => {});
   }, [closed]);
 
   // Effect to lock body scroll on mobile when chat is open
@@ -653,8 +655,34 @@ export default function HyperBot({ gaEvent, lang }: HyperBotProps) {
 const loadMarkdownRenderer = () => import("./markdown-renderer");
 const MarkdownRenderer = lazy(loadMarkdownRenderer);
 
+// Shown while the renderer loads, or if its chunk fails (e.g. after a deploy).
+// The webhooks already answer with HTML.
+const RawContent = ({ input }: { input: string }) => (
+  <div
+    className="prose prose-sm text-sm"
+    dangerouslySetInnerHTML={{ __html: input }}
+  />
+);
+
+class RendererErrorBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 const MarkdownContent = ({ input }: { input: string }) => (
-  <Suspense fallback={<div className="prose prose-sm text-sm" />}>
-    <MarkdownRenderer input={input} />
-  </Suspense>
+  <RendererErrorBoundary fallback={<RawContent input={input} />}>
+    <Suspense fallback={<RawContent input={input} />}>
+      <MarkdownRenderer input={input} />
+    </Suspense>
+  </RendererErrorBoundary>
 );

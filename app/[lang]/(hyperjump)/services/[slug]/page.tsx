@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd, FAQJsonLd } from "next-seo";
 
 import ButtonCTA from "@/app/components/cta-button";
 import { GridItemsTitle } from "@/app/components/grid-items";
+import ScreenshotImage from "@/app/components/screenshot-image";
 import {
   Accordion,
   AccordionContent,
@@ -243,7 +244,7 @@ function WhoIsIt({ lang, service }: LangProps & ServiceProps) {
             quality={92}
           />
           <div className="absolute top-10 left-1/2 flex w-full -translate-x-1/2 items-center justify-center px-4">
-            <Image
+            <ScreenshotImage
               className="h-auto w-2/3 xl:w-8/12"
               src={imageUrl}
               alt={`${servicesWhoIsItFor(lang)} icon`}

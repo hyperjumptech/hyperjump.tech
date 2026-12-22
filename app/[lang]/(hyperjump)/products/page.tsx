@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 import { BreadcrumbJsonLd, SoftwareApplicationJsonLd } from "next-seo";
 
+import ScreenshotImage from "@/app/components/screenshot-image";
 import { Button } from "@/components/ui/button";
 import dataJson from "@/data.json";
 import { dynamicOpengraph } from "@/lib/default-metadata";
@@ -124,7 +124,7 @@ export default async function ProductsPage({ params }: ProductsProps) {
               <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-12 lg:gap-16">
                 <SectionReveal className="w-full md:w-1/2">
                   <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-sm">
-                    <Image
+                    <ScreenshotImage
                       src={featured.image}
                       alt={featured.title}
                       className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04] hover:scale-110"
@@ -213,7 +213,7 @@ function CommercialCard({ product, lang }: CommercialCardProps) {
   return (
     <div className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-black/6 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#635BFF]/8">
       <div className="bg-hyperjump-surface flex aspect-video items-center justify-center overflow-hidden">
-        <Image
+        <ScreenshotImage
           src={product.image}
           alt={product.title}
           className="h-full w-full object-contain transition-transform duration-700 group-hover/card:scale-[1.06]"

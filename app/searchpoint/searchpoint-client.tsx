@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   createContext,
   useContext,
@@ -11,7 +10,7 @@ import {
   type ReactNode
 } from "react";
 
-import { avifImageLoader } from "@/lib/image-loader";
+import ScreenshotImage from "@/app/components/screenshot-image";
 
 type Theme = "light" | "dark";
 
@@ -164,14 +163,13 @@ export function FeatureImage({
   const openLightbox = useContext(OpenLightboxContext);
 
   return (
-    <Image
+    <ScreenshotImage
       className="sp-feature-visual-img"
       src={src}
       alt={alt}
       width={width}
       height={height}
       sizes={FEATURE_IMAGE_SIZES}
-      loader={avifImageLoader}
       onClick={() => openLightbox({ src, alt })}
     />
   );

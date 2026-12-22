@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { SEARCHPOINT_URL } from "./url";
+// SearchPoint moved to its own site; the old /searchpoint routes redirect there.
+const SEARCHPOINT_URL = "https://searchpoint.tech";
 
 export const searchpointRedirectMetadata: Metadata = {
   robots: { index: false, follow: true },

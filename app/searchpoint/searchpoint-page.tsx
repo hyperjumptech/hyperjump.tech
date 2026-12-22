@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 type Theme = "light" | "dark";
@@ -617,14 +618,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.feature1}
                   alt="SearchPoint showing unified results across local and Microsoft 365 sources."
                   width={1368}
                   height={736}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.feature1,
@@ -649,14 +649,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.related}
                   alt="SearchPoint results with file details and a related files column for the selected item."
                   width={1408}
                   height={768}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.related,
@@ -685,14 +684,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.autoOrg}
                   alt="SearchPoint board with Running, Areas, Material, and Archive columns grouping work across sources."
                   width={1408}
                   height={768}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.autoOrg,
@@ -720,14 +718,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.manualOrg}
                   alt="SearchPoint manual organization panel with rename, notes, permissions, projects, and custom tags."
                   width={1408}
                   height={768}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.manualOrg,
@@ -749,14 +746,13 @@ export function SearchpointPage() {
             <figure
               className="sp-feature-visual"
               style={{ margin: "24px 0 20px" }}>
-              <img
+              <Image
                 className="sp-feature-visual-img"
                 src={IMAGES.connects}
                 alt="Diagram showing SearchPoint connected to OneDrive, SharePoint, Outlook, WhatsApp, Dropbox, Slack, GitHub, Azure DevOps, and local storage."
                 width={1408}
                 height={768}
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                 onClick={() =>
                   openLightbox(
                     IMAGES.connects,
@@ -845,14 +841,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.noWarehouse}
                   alt="Diagram: tags, keywords, date, and author are extracted from a source file into an index database; full file warehouse storage is not used."
                   width={1408}
                   height={768}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.noWarehouse,
@@ -877,14 +872,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.permissions}
                   alt="Diagram: Microsoft 365 ACLs and filesystem permissions carry through to SearchPoint—users only see what they can open at the source."
                   width={1408}
                   height={768}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.permissions,
@@ -910,14 +904,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.onPrem}
                   alt="Diagram: SearchPoint running on your network, on your hardware, with your retention and deployment choices."
                   width={1408}
                   height={768}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.onPrem,
@@ -989,14 +982,13 @@ export function SearchpointPage() {
                 </p>
               </div>
               <figure className="sp-feature-visual">
-                <img
+                <Image
                   className="sp-feature-visual-img"
                   src={IMAGES.feature2}
                   alt="SearchPoint answer with cited sources and proof from SharePoint documents and Outlook."
                   width={1371}
                   height={735}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 1080px) 520px, (min-width: 900px) 50vw, 100vw"
                   onClick={() =>
                     openLightbox(
                       IMAGES.feature2,

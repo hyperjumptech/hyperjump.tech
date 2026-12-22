@@ -1,4 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
+
 import { demosAndDocumentation } from "@/locales/.generated/server";
 import type { SupportedLanguage } from "@/locales/.generated/types";
 
@@ -37,11 +38,15 @@ export default function DemosAndDocs({ lang }: { lang: SupportedLanguage }) {
             <div
               key={i}
               className="flex flex-col space-y-4 overflow-hidden rounded-t rounded-b-none bg-white pb-6 shadow-sm">
-              <img
-                src={item.image}
-                alt={item.title}
-                className="h-40 w-full object-cover"
-              />
+              <div className="relative h-40 w-full">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(min-width: 640px) 25vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
               <div>
                 <a
                   href={item.link}

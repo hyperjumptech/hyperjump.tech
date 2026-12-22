@@ -353,6 +353,8 @@ function FeaturedProducts({ lang }: HomeParams) {
                   <div className="bg-hyperjump-surface -mx-7 -mt-7 mb-5 flex h-48 items-center justify-center overflow-hidden rounded-t-2xl">
                     <img
                       src={product.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={product.title}
                       className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-[1.04]"
                     />
@@ -422,6 +424,8 @@ function FrontierNewsPromo({
         <div className="relative z-10 flex shrink-0 items-center justify-center md:w-48">
           <img
             src={image}
+            loading="lazy"
+            decoding="async"
             alt={mainFrontierNewsCtaHeading(lang)}
             className="h-28 w-auto rounded-xl bg-white/95 object-contain p-3 shadow-lg shadow-black/20 transition-transform duration-500 group-hover:scale-[1.03]"
           />
@@ -479,6 +483,8 @@ function OpenSourceProducts({ lang }: HomeParams) {
                   <div className="bg-hyperjump-surface -mx-7 -mt-7 mb-5 h-48 overflow-hidden rounded-t-2xl">
                     <img
                       src={project.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={project.title}
                       className={`h-full w-full scale-105 object-cover ${PROJECT_HOVER_ANIMATIONS[idx] ?? ""}`}
                     />

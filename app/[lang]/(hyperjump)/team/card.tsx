@@ -5,7 +5,7 @@ type TeamCardProps = {
   variant: "featured" | "compact";
 } & Team;
 
-const FALLBACK_IMAGE = "/images/no-user-image.webp";
+const FALLBACK_IMAGE = "no-user-image.webp";
 
 export function TeamCard({
   description,
@@ -59,7 +59,7 @@ export function TeamCard({
               rel="noopener noreferrer"
               className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#73767E] text-[#73767E] transition-colors hover:border-[#a1cfff] hover:bg-[#a1cfff]">
               <Image
-                src="/images/linkedIn.svg"
+                src="/images/linkedin.svg"
                 alt={`${name}'s LinkedIn profile`}
                 width={16}
                 height={16}

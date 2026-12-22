@@ -239,6 +239,8 @@ function WhoIsIt({ lang, service }: LangProps & ServiceProps) {
             className="h-auto w-full rounded-2xl"
             width={660}
             height={400}
+            // keeps the film grain
+            quality={92}
           />
           <div className="absolute top-10 left-1/2 flex w-full -translate-x-1/2 items-center justify-center px-4">
             <Image

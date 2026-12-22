@@ -11,15 +11,15 @@ type LightboxState =
 const IMAGE_BASE = "/images/searchpoint";
 
 const IMAGES = {
-  feature1: `${IMAGE_BASE}/feature-sp-1-trimmed.webp`,
-  feature2: `${IMAGE_BASE}/feature-sp-2-trimmed.webp`,
-  related: `${IMAGE_BASE}/sp-3.png.webp`,
-  autoOrg: `${IMAGE_BASE}/sp-4.png.webp`,
-  manualOrg: `${IMAGE_BASE}/sp-5.png.webp`,
-  connects: `${IMAGE_BASE}/sp-connects.png.webp`,
-  noWarehouse: `${IMAGE_BASE}/sp-6.png.webp`,
-  permissions: `${IMAGE_BASE}/sp-7.png.webp`,
-  onPrem: `${IMAGE_BASE}/sp-8.png.webp`
+  feature1: `${IMAGE_BASE}/feature-1.webp`,
+  feature2: `${IMAGE_BASE}/feature-2.webp`,
+  related: `${IMAGE_BASE}/related.webp`,
+  autoOrg: `${IMAGE_BASE}/auto-organization.webp`,
+  manualOrg: `${IMAGE_BASE}/manual-organization.webp`,
+  connects: `${IMAGE_BASE}/connectors.webp`,
+  noWarehouse: `${IMAGE_BASE}/no-warehouse.webp`,
+  permissions: `${IMAGE_BASE}/permissions.webp`,
+  onPrem: `${IMAGE_BASE}/on-prem.webp`
 } as const;
 
 function getInitialTheme(): Theme {

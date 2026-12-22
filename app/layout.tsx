@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { supportedLanguages } from "@/locales/.generated/types";
 import Console from "@/app/components/console";
 import { Toaster } from "@/components/ui/sonner";
-import { figtree, geistMono, geistSans, switzer } from "./fonts";
+import { switzer } from "./fonts";
 
 import "./globals.css";
 import { DEFAULT_OPENGRAPH } from "@/lib/default-metadata";
@@ -35,7 +35,7 @@ export default function RootLayout({
         data-scroll="false"
         className={cn(
           "group",
-          `${geistSans.variable} ${geistMono.variable} ${switzer.variable} ${figtree.variable} antialiased`,
+          `${switzer.variable} antialiased`,
           "font-switzer bg-black leading-normal tracking-normal text-white"
         )}>
         {children}

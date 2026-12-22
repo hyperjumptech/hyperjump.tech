@@ -2,10 +2,16 @@
 
 import { MessageCircle, X } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import markdownit from "markdown-it";
 import { v4 as uuid } from "uuid";
 import { sendGAEvent } from "@next/third-parties/google";
 
@@ -302,6 +308,10 @@ export default function HyperBot({ gaEvent, lang }: HyperBotProps) {
       scrollToBottom();
     });
   }, [followUpMessages]);
+
+  useEffect(() => {
+    if (!closed) loadMarkdownRenderer();
+  }, [closed]);
 
   // Effect to lock body scroll on mobile when chat is open
   useEffect(() => {
@@ -640,11 +650,11 @@ export default function HyperBot({ gaEvent, lang }: HyperBotProps) {
   );
 }
 
+const loadMarkdownRenderer = () => import("./markdown-renderer");
+const MarkdownRenderer = lazy(loadMarkdownRenderer);
+
 const MarkdownContent = ({ input }: { input: string }) => (
-  <div
-    className="prose prose-sm text-sm"
-    dangerouslySetInnerHTML={{
-      __html: markdownit({ html: true }).render(input)
-    }}
-  />
+  <Suspense fallback={<div className="prose prose-sm text-sm" />}>
+    <MarkdownRenderer input={input} />
+  </Suspense>
 );

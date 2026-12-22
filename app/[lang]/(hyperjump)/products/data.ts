@@ -66,7 +66,7 @@ export function getCommercialProduct(
       slug: "searchpoint",
       title: productsCommercialData10Title(lang),
       description: productsCommercialData10Text(lang),
-      image: "/images/searchpoint/feature-sp-1-trimmed.webp",
+      image: "/images/searchpoint/feature-1.webp",
       urlLearnMore: "https://searchpoint.tech"
     },
     {
@@ -101,7 +101,7 @@ export function getCommercialProduct(
       slug: "startgpt",
       title: productsCommercialData1Title(lang),
       description: productsCommercialData1Text(lang),
-      image: "/images/products/startGPT.svg",
+      image: "/images/products/startgpt.svg",
       urlLearnMore: "https://startgpt.hyperjump.tech/"
     },
     {

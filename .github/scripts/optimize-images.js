@@ -25,7 +25,7 @@ const CONCURRENCY = 4;
 await (async function optimizeImages() {
   if (!existsSync(IMAGES_DIR)) {
     console.error("❌ Output directory 'out/images' not found.");
-    return;
+    process.exit(1);
   }
 
   await generateVariants();
@@ -78,8 +78,10 @@ async function generateVariants() {
 function findOriginal(stem) {
   for (const root of [PUBLIC_DIR, OUTPUT_DIR]) {
     for (const extension of RASTER_EXTENSIONS) {
-      const path = join(root, stem + extension);
-      if (existsSync(path)) return path;
+      for (const candidate of [extension, extension.toUpperCase()]) {
+        const path = join(root, stem + candidate);
+        if (existsSync(path)) return path;
+      }
     }
   }
   return null;
@@ -200,7 +202,7 @@ function findPatternBox(svg, imageId) {
   if (!shape) return null;
 
   const attribute = (key) =>
-    parseFloat(new RegExp(`\\b${key}="([\\d.]+)"`).exec(shape)?.[1]);
+    parseFloat(new RegExp(`\\s${key}="([\\d.]+)"`).exec(shape)?.[1]);
   const radius = attribute("r");
   const width = radius ? radius * 2 : attribute("width");
   const height = radius ? radius * 2 : attribute("height");

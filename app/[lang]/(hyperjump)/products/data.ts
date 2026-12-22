@@ -25,7 +25,6 @@ import {
   productsCommercialData10Title
 } from "@/locales/.generated/strings";
 import type { SupportedLanguage } from "@/locales/.generated/types";
-import { SEARCHPOINT_URL } from "@/app/searchpoint/url";
 
 /**
  * Product slugs shown on the homepage, in display order.
@@ -68,7 +67,7 @@ export function getCommercialProduct(
       title: productsCommercialData10Title(lang),
       description: productsCommercialData10Text(lang),
       image: "/images/searchpoint/unified-search.webp",
-      urlLearnMore: SEARCHPOINT_URL
+      urlLearnMore: "https://searchpoint.tech"
     },
     {
       slug: "typetable",

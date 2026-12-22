@@ -18,6 +18,7 @@ import { v4 as uuid } from "uuid";
 import { sendGAEvent } from "@next/third-parties/google";
 
 import { Button } from "@/components/ui/button";
+import ProseHtml from "./prose-html";
 import {
   hyperbotAskHyperBot,
   hyperbotCommonFollowUp,
@@ -657,13 +658,6 @@ const MarkdownRenderer = lazy(loadMarkdownRenderer);
 
 // Shown while the renderer loads, or if its chunk fails (e.g. after a deploy).
 // The webhooks already answer with HTML.
-const RawContent = ({ input }: { input: string }) => (
-  <div
-    className="prose prose-sm text-sm"
-    dangerouslySetInnerHTML={{ __html: input }}
-  />
-);
-
 class RendererErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
   { failed: boolean }
@@ -680,8 +674,8 @@ class RendererErrorBoundary extends Component<
 }
 
 const MarkdownContent = ({ input }: { input: string }) => (
-  <RendererErrorBoundary fallback={<RawContent input={input} />}>
-    <Suspense fallback={<RawContent input={input} />}>
+  <RendererErrorBoundary fallback={<ProseHtml html={input} />}>
+    <Suspense fallback={<ProseHtml html={input} />}>
       <MarkdownRenderer input={input} />
     </Suspense>
   </RendererErrorBoundary>

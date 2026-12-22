@@ -1,12 +1,9 @@
 import markdownit from "markdown-it";
 
+import ProseHtml from "./prose-html";
+
 const markdown = markdownit({ html: true });
 
 export default function MarkdownRenderer({ input }: { input: string }) {
-  return (
-    <div
-      className="prose prose-sm text-sm"
-      dangerouslySetInnerHTML={{ __html: markdown.render(input) }}
-    />
-  );
+  return <ProseHtml html={markdown.render(input)} />;
 }

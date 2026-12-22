@@ -7,6 +7,7 @@ const { dirname, extname, join, relative } = require("path");
 const sharp = require("sharp");
 const { optimize } = require("svgo");
 const {
+  AVIF_QUALITY,
   DEFAULT_QUALITY,
   RASTER_EXTENSIONS,
   VARIANT_URL,
@@ -38,10 +39,14 @@ async function generateVariants() {
   const sources = new Map();
   for (const file of listFiles(OUTPUT_DIR)) {
     if (!/\.(html|txt|js)$/.test(file)) continue;
-    for (const [, stem, , quality] of (await readFile(file, "utf8")).matchAll(
-      VARIANT_URL
-    )) {
-      sources.set(`${stem}|${quality ?? ""}`, { stem, quality });
+    for (const [, stem, , quality, format] of (
+      await readFile(file, "utf8")
+    ).matchAll(VARIANT_URL)) {
+      sources.set(`${stem}|${quality ?? ""}|${format}`, {
+        stem,
+        quality,
+        format
+      });
     }
   }
 
@@ -51,7 +56,7 @@ async function generateVariants() {
   );
 
   let bytes = 0;
-  await runInParallel(variants, async ({ stem, width, quality }) => {
+  await runInParallel(variants, async ({ stem, width, quality, format }) => {
     const original = findOriginal(stem);
     if (!original) {
       throw new Error(
@@ -62,9 +67,17 @@ async function generateVariants() {
     const variant = await sharp(original)
       .rotate()
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: Number(quality ?? DEFAULT_QUALITY), effort: 6 })
+      [format]({
+        quality: Number(
+          quality ?? (format === "avif" ? AVIF_QUALITY : DEFAULT_QUALITY)
+        ),
+        effort: 6
+      })
       .toBuffer();
-    const target = join(OUTPUT_DIR, variantPath(stem, width, Number(quality)));
+    const target = join(
+      OUTPUT_DIR,
+      variantPath(stem, width, Number(quality), format)
+    );
     mkdirSync(dirname(target), { recursive: true });
     await writeFile(target, variant);
     bytes += variant.length;

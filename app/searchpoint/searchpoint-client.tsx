@@ -11,6 +11,8 @@ import {
   type ReactNode
 } from "react";
 
+import { avifImageLoader } from "@/lib/image-loader";
+
 type Theme = "light" | "dark";
 
 type LightboxImage = { src: string; alt: string };
@@ -169,6 +171,7 @@ export function FeatureImage({
       width={width}
       height={height}
       sizes={FEATURE_IMAGE_SIZES}
+      loader={avifImageLoader}
       onClick={() => openLightbox({ src, alt })}
     />
   );

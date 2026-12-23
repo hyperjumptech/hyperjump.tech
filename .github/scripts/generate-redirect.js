@@ -19,8 +19,8 @@ await (async function generateSitemap() {
   }
 
   const pages = findAllPages(OUTPUT_DIR)
-    .filter((page) => !["", ...EXCLUDED_PAGES].includes(page))
-    .reduce(pathWithoutLocaleReducer, []);
+    .reduce(pathWithoutLocaleReducer, [])
+    .filter((page) => !["", ...EXCLUDED_PAGES].includes(page));
 
   const redirects = await Promise.all(
     pages.map(
